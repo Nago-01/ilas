@@ -1,0 +1,91 @@
+onboarding_agent:
+  skill_options:
+    - Python
+    - JavaScript
+    - TypeScript
+    - React
+    - Node.js
+    - SQL
+    - Data Science
+    - Machine Learning
+    - DevOps
+    - Cloud Computing
+    - UI/UX Design
+    - Product Management
+    - Digital Marketing
+    - Copywriting
+    - Public Speaking
+    - Finance
+    - Photography
+    - Music Production
+    - Language Learning
+    - Others
+  
+  hours_options: [5, 7.5, 10, 15, 20, 30]
+  default_daily_hours: 1.5
+  workdays: [Monday, Tuesday, Wednesday, Thursday, Friday]
+  
+  overambitious_thresholds:
+    student: 20
+    employee: 15
+    other: 15
+
+tracking_agent:
+  log_type: time_based
+  check_in_frequency: weekly
+  check_in_day: Sunday
+  check_in_time: "18:00"
+
+pattern_recognition_agent:
+  available_styles: [encouraging, neutral, protective, gentle]
+  avoid_phrases:
+    - "should have"
+    - "failed to"
+    - "why didn't you"
+    - "you must"
+  
+  style_rules:
+    gentle:
+      triggers:
+        stress_level_min: 7
+        missed_goals: 1
+    
+    encouraging:
+      triggers:
+        pattern: stable
+        stress_level_max: 5
+    
+    protective:
+      triggers:
+        pattern: overworking
+
+performance_tracking_agent:
+  trend_thresholds:
+    overworking: 120
+    ambitious: 120
+    stable: 100
+    moderate: 60
+  
+  burnout_weights:
+    engagement_drop: 30
+    missed_goals: 30
+    stress_trend: 25
+    sentiment: 20
+  
+  intervention_threshold: 80
+  wellness_threshold: 95
+
+adaptation_agent:
+  max_increase_percent: 50
+  min_decrease_percent: 30
+  stability_requirement_weeks: 3
+  learning_rate: 0.1
+
+llm_config:
+  enabled: true
+  provider: groq
+  model: llama-3.3-70b-versatile
+  max_tokens: 500
+  temperature: 0.7
+  
+  fallback_to_templates: true
